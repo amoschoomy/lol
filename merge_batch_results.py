@@ -1,33 +1,29 @@
 import pandas as pd
 from collections import defaultdict
+from pathlib import Path
 
 def process_tsv_batches(file_path):
     """
     Read and process a TSV file to merge batches and calculate average probabilities.
     
     Args:
-        file_path (str): Path to the TSV file
+        file_path (Path): Path to the TSV file
     
     Returns:
         pandas.DataFrame: Processed data with merged batches and average probabilities
     """
-    # Read the TSV file
     try:
         df = pd.read_csv(file_path, sep='\t')
     except Exception as e:
-        print(f"Error reading file: {e}")
+        print(f"Error reading file {file_path}: {e}")
         return None
 
-    # Create a dictionary to store probabilities for each base sample
     sample_data = defaultdict(list)
     
-    # Process each row
     for _, row in df.iterrows():
-        # Extract the base sample name (remove batch information)
         base_sample = row['Sample'].split('_batch_')[0]
         sample_data[base_sample].append(row['Probability'])
     
-    # Calculate averages and create results
     results = []
     for sample, probabilities in sample_data.items():
         results.append({
@@ -36,7 +32,6 @@ def process_tsv_batches(file_path):
             'Number_of_Batches': len(probabilities)
         })
     
-    # Convert to DataFrame, sort by sample name, and round probabilities
     result_df = pd.DataFrame(results)
     result_df = result_df.sort_values('Sample')
     result_df['Average_Probability'] = result_df['Average_Probability'].round(4)
@@ -44,20 +39,24 @@ def process_tsv_batches(file_path):
     return result_df
 
 def main():
-    # Specify your TSV file path
-    file_path = '/scratch/project/tcr_ml/BertTCR/Results/PICA/phs002517_prediction.tsv'
+    # Base directory to start searching for .tsv files
+    base_dir = Path('/scratch/project/tcr_ml/BertTCR/Results/PICA')
     
-    # Process the file
-    results = process_tsv_batches(file_path)
+    # Recursively find all .tsv files
+    tsv_files = list(base_dir.rglob('*.tsv'))
     
-    if results is not None:
-        print("\nProcessed Results:")
-        print(results.to_string(index=False))
+    if not tsv_files:
+        print("No TSV files found.")
+        return
+    
+    for file_path in tsv_files:
+        print(f"Processing: {file_path}")
+        results = process_tsv_batches(file_path)
         
-        # Save the results to a CSV file
-        output_file = 'phs002517_merged_batch_results.csv'
-        results.to_csv(output_file, index=False)
-        print(f"\nResults saved to: {output_file}")
+        if results is not None:
+            output_file = file_path.with_name(file_path.stem + '_merged_batch_results.csv')
+            results.to_csv(output_file, index=False)
+            print(f"Saved to: {output_file}\n")
 
 if __name__ == "__main__":
     main()
