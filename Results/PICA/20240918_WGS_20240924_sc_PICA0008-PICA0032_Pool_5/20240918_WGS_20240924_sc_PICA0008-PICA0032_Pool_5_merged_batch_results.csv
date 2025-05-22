@@ -1,0 +1,4 @@
+Sample,Average_Probability,Number_of_Batches
+0_filtered.tsv,0.5667,71
+1_filtered.tsv,0.5242,110
+2_filtered.tsv,0.5861,79
