@@ -2,41 +2,32 @@ import pandas as pd
 import os
 
 # Define input and output directories
-INPUT_DIR = "/scratch/project/tcr_ml/iCanTCR/phs002517_input"
-OUTPUT_DIR = "/scratch/project/tcr_ml/BertTCR/phs002517_input"
+INPUT_DIR = "/scratch/project/tcr_ml/iCanTCR/PICA"
+OUTPUT_DIR = "/scratch/project/tcr_ml/BertTCR/PICA"
 
 def convert_csv_to_tsv(input_dir, output_dir):
-    # Ensure output directory exists
-    os.makedirs(output_dir, exist_ok=True)
+    for root, _, files in os.walk(input_dir):
+        for file in files:
+            if file.endswith('.csv'):
+                input_file_path = os.path.join(root, file)
+                
+                # Determine the relative path and corresponding output directory
+                relative_path = os.path.relpath(root, input_dir)
+                output_subdir = os.path.join(output_dir, relative_path)
+                os.makedirs(output_subdir, exist_ok=True)
 
-    # Get all CSV files in input directory
-    csv_files = [f for f in os.listdir(input_dir) if f.endswith('.csv')]
+                output_file_path = os.path.join(output_subdir, file.replace('.csv', '.tsv'))
 
-    if not csv_files:
-        print(f"No CSV files found in '{input_dir}'.")
-        return
-
-    for csv_file in csv_files:
-        input_file = os.path.join(input_dir, csv_file)
-        output_file = os.path.join(output_dir, csv_file.replace('.csv', '.tsv'))
-
-        try:
-            # Read the CSV file
-            df = pd.read_csv(input_file)
-
-            # Rename the columns
-            df = df.rename(columns={
-                'AA_seq': 'TCR',
-                'CloneFreq': 'Abundance'
-            })
-
-            # Save as TSV file
-            df.to_csv(output_file, sep='\t', index=False)
-
-            print(f"Converted '{input_file}' → '{output_file}' ({len(df)} records)")
-
-        except Exception as e:
-            print(f"Error processing '{input_file}': {str(e)}")
+                try:
+                    df = pd.read_csv(input_file_path)
+                    df = df.rename(columns={
+                        'AA_seq': 'TCR',
+                        'CloneFreq': 'Abundance'
+                    })
+                    df.to_csv(output_file_path, sep='\t', index=False)
+                    print(f"Converted '{input_file_path}' → '{output_file_path}' ({len(df)} records)")
+                except Exception as e:
+                    print(f"Error processing '{input_file_path}': {str(e)}")
 
 if __name__ == "__main__":
     convert_csv_to_tsv(INPUT_DIR, OUTPUT_DIR)

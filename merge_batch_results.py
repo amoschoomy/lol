@@ -45,7 +45,7 @@ def process_tsv_batches(file_path):
 
 def main():
     # Specify your TSV file path
-    file_path = '/scratch/project/tcr_ml/BertTCR/Results/phs002517/phs002517_prediction.tsv'
+    file_path = '/scratch/project/tcr_ml/BertTCR/Results/PICA/phs002517_prediction.tsv'
     
     # Process the file
     results = process_tsv_batches(file_path)

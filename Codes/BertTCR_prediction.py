@@ -188,7 +188,7 @@ if __name__ == "__main__":
                      ins_num=args.tcr_num,
                      drop_out=args.dropout).to(torch.device(args.device))
 
-    model.load_state_dict(torch.load(args.model_file))
+    model.load_state_dict(torch.load(args.model_file,map_location=args.device))
     model = model.eval()
     print("Model loaded successfully")
 
@@ -204,7 +204,8 @@ if __name__ == "__main__":
             
             # Load sample
             sample_path = os.path.join(sample_dir, sample_file)
-            sample = torch.load(sample_path)
+            sample = torch.load(sample_path, map_location=torch.device(args.device))
+
             print(f"Loaded sample shape: {sample.shape}")
             print(f"Sample dtype: {sample.dtype}")
             print(f"Sample device: {sample.device}")

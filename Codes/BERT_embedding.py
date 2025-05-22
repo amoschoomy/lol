@@ -27,29 +27,29 @@ class BertTCR(ProteinBertAbstractModel):
     def forward(self, input_ids, input_mask=None, targets=None):
         outputs = self.bert(input_ids, input_mask=input_mask)
         return outputs
+
 def create_parser():
     parser = argparse.ArgumentParser(
-        description="Script to BertTCR with  data.",
+        description="Script to run BertTCR on multiple files.",
         formatter_class=argparse.ArgumentDefaultsHelpFormatter,
     )
-    parser.add_argument('--eval', type=str,
-                        default='./SampleData/THCA/TestData.tsv',
-                        help='evaluation set')
-    parser.add_argument('--train', type=str,
-                        default='./SampleData/THCA/TrainingData.tsv',
-                        help='training set')
+    parser.add_argument('--input_dir', type=str, required=True,
+                        help='Directory containing input .tsv files')
+    parser.add_argument('--output_dir', type=str, required=True,
+                        help='Directory to save output embedding .pt files')
     parser.add_argument('--tcrlen', type=int, default=24,
-                        help='tcr length')
+                        help='TCR length')
     parser.add_argument('--epochs', type=int, default=30,
-                        help='upper epoch limit')
-    parser.add_argument('--batch_size', type=int, default=100, metavar='N',
-                        help='batch size')
+                        help='Epochs')
+    parser.add_argument('--batch_size', type=int, default=100,
+                        help='Batch size')
     parser.add_argument('--seed', type=int, default=1111,
-                        help='random seed')
-    parser.add_argument('--instance_weight', type=lambda x: (str(x).lower() == 'true'), default=True,
-                        help='If True, use instance weights from the input data frame')
-    args = parser.parse_args()
-    return args
+                        help='Random seed')
+    parser.add_argument('--instance_weight', type=lambda x: str(x).lower() == 'true', default=True,
+                        help='Use instance weights from input file if available')
+    return parser.parse_args()
+
+
 
 class CSVDataset(Dataset):
     def __init__(self,
@@ -125,11 +125,13 @@ if __name__ == "__main__":
     # Parse arguments.
     args = create_parser()
     torch.manual_seed(args.seed)
-    args.tcrlen=24 
-    file_path = '/scratch/project/tcr_ml/BertTCR/phs002517_input'##floder name ValidationData\TestData\TrainingData
-    save_path = './phs002517_embedding'
-    
+
+    file_path = args.input_dir
+    save_path = args.output_dir
     os.makedirs(save_path, exist_ok=True)
+
+    args.tcrlen=24 
+
     # Gets all the file names in the folder and encodes them in sort order
     file_list = sorted(os.listdir(file_path))
     
