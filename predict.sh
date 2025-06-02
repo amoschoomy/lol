@@ -12,7 +12,7 @@
 #SBATCH -o run.out
 
 # === Define dataset ID ===
-DATASET_ID="20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8"
+DATASET_ID="20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2"
 mkdir -p /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/${DATASET_ID}
 # === Set up environment ===
 eval "$('/scratch/user/uqachoo1/miniforge3/bin/conda' 'shell.bash' 'hook')"

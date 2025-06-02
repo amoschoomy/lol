@@ -2,7 +2,7 @@
 Starting BertTCR prediction script...
 
 Arguments:
-sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_5
+sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_2
 model_file: /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth
 tcr_num: 100
 max_length: 24
@@ -10,249 +10,7 @@ kernel_size: [2, 3, 4]
 filter_num: [3, 2, 1]
 dropout: 0.4
 device: cpu
-output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_5/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_5.tsv
-
-Loading model...
-Initializing BertTCR with parameters:
-filter_num: [3, 2, 1]
-kernel_size: [2, 3, 4]
-ins_num: 100
-drop_out: 0.4
-Model loaded successfully
-
-Starting prediction...
-
-Processing sample: 0_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7310573364158408
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7308916910149003
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7308627327890057
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7310486642536563
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7310576528292269
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_3_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7310581684653518
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7310561527933103
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_8_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.731044234351254
-Prediction: True
-
-Prediction completed
-The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_5/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_5.tsv
-
-Starting BertTCR prediction script...
-
-Arguments:
-sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8
-model_file: /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth
-tcr_num: 100
-max_length: 24
-kernel_size: [2, 3, 4]
-filter_num: [3, 2, 1]
-dropout: 0.4
-device: cpu
-output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8.tsv
+output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_2/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_2.tsv
 
 Loading model...
 Initializing BertTCR with parameters:
@@ -265,15 +23,15 @@ Model loaded successfully
 Starting prediction...
 
 Processing sample: 2_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
+Original input shape: torch.Size([100, 22, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -289,19 +47,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.2881679346839739
-Prediction: False
+Probability: 0.6773407430737708
+Prediction: True
 
 Processing sample: 1_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
+Original input shape: torch.Size([100, 22, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -317,26 +75,26 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.7271989109313001
+Probability: 0.6727184872152899
 Prediction: True
 
 Processing sample: 0_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 20, 768])
+Loaded sample shape: torch.Size([80, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 20, 768])
-Input matrix size: 1536000
+Input matrix shape: torch.Size([80, 22, 768])
+Input matrix size: 1351680
 
 Making prediction...
-Original input shape: torch.Size([100, 20, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
+Original input shape: torch.Size([80, 22, 768])
+Shape after padding: torch.Size([80, 24, 768])
+Shape after permute: torch.Size([80, 768, 24])
+Shapes after individual convolutions: [torch.Size([80, 3, 1]), torch.Size([80, 2, 1]), torch.Size([80, 1, 1])]
+Shape after concatenation: torch.Size([80, 6, 1])
+Shape after first reshape: torch.Size([80, 1, 6])
+Shape after FC layer and dropout: torch.Size([80, 1, 1])
+Shape before final padding: torch.Size([80])
 Shape after final reshape: torch.Size([1, 100])
 Shape after model 0: torch.Size([1, 2])
 Shape after model 1: torch.Size([1, 2])
@@ -345,8 +103,8 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6878878879601478
-Prediction: True
+Probability: 0.43555713596788126
+Prediction: False
 
 Processing sample: 1_filtered.tsv_batch_3_embedding.pt
 Loaded sample shape: torch.Size([100, 24, 768])
@@ -372,19 +130,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.595164068223894
+Probability: 0.6593181670494417
 Prediction: True
 
 Processing sample: 1_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
+Original input shape: torch.Size([100, 22, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -400,20 +158,20 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.4490930664256446
-Prediction: False
+Probability: 0.6921726779176717
+Prediction: True
 
 Processing sample: 1_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
+Loaded sample shape: torch.Size([100, 25, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
+Input matrix shape: torch.Size([100, 25, 768])
+Input matrix size: 1920000
 
 Making prediction...
-Original input shape: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
+Original input shape: torch.Size([100, 25, 768])
+Shape after permute: torch.Size([100, 768, 25])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
 Shape after concatenation: torch.Size([100, 6, 1])
 Shape after first reshape: torch.Size([100, 1, 6])
@@ -427,7 +185,7 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5031376888732562
+Probability: 0.7068567167879372
 Prediction: True
 
 Processing sample: 0_filtered.tsv_batch_2_embedding.pt
@@ -455,93 +213,10 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.7097127548313292
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([98, 25, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([98, 25, 768])
-Input matrix size: 1881600
-
-Making prediction...
-Original input shape: torch.Size([98, 25, 768])
-Shape after permute: torch.Size([98, 768, 25])
-Shapes after individual convolutions: [torch.Size([98, 3, 1]), torch.Size([98, 2, 1]), torch.Size([98, 1, 1])]
-Shape after concatenation: torch.Size([98, 6, 1])
-Shape after first reshape: torch.Size([98, 1, 6])
-Shape after FC layer and dropout: torch.Size([98, 1, 1])
-Shape before final padding: torch.Size([98])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.42020024581530924
+Probability: 0.3209465527007059
 Prediction: False
 
-Processing sample: 0_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
-
-Making prediction...
-Original input shape: torch.Size([100, 22, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7196040433663026
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 20, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 20, 768])
-Input matrix size: 1536000
-
-Making prediction...
-Original input shape: torch.Size([100, 20, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.7214150746889678
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_3_embedding.pt
+Processing sample: 2_filtered.tsv_batch_2_embedding.pt
 Loaded sample shape: torch.Size([100, 26, 768])
 Sample dtype: torch.float32
 Sample device: cpu
@@ -565,20 +240,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6408611847087995
+Probability: 0.5739072089140381
 Prediction: True
 
-Processing sample: 0_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Processing sample: 2_filtered.tsv_batch_4_embedding.pt
+Loaded sample shape: torch.Size([100, 24, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 24, 768])
+Input matrix size: 1843200
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
+Original input shape: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
 Shape after concatenation: torch.Size([100, 6, 1])
@@ -593,21 +267,20 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.7058905559440865
+Probability: 0.6990695266607393
 Prediction: True
 
-Processing sample: 1_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Processing sample: 0_filtered.tsv_batch_1_embedding.pt
+Loaded sample shape: torch.Size([100, 25, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 25, 768])
+Input matrix size: 1920000
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
+Original input shape: torch.Size([100, 25, 768])
+Shape after permute: torch.Size([100, 768, 25])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
 Shape after concatenation: torch.Size([100, 6, 1])
 Shape after first reshape: torch.Size([100, 1, 6])
@@ -621,148 +294,10 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.7040595776263038
-Prediction: True
-
-Processing sample: 1_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 21, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 21, 768])
-Input matrix size: 1612800
-
-Making prediction...
-Original input shape: torch.Size([100, 21, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.27964151901090245
+Probability: 0.36784416653307944
 Prediction: False
 
-Processing sample: 1_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([27, 21, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([27, 21, 768])
-Input matrix size: 435456
-
-Making prediction...
-Original input shape: torch.Size([27, 21, 768])
-Shape after padding: torch.Size([27, 24, 768])
-Shape after permute: torch.Size([27, 768, 24])
-Shapes after individual convolutions: [torch.Size([27, 3, 1]), torch.Size([27, 2, 1]), torch.Size([27, 1, 1])]
-Shape after concatenation: torch.Size([27, 6, 1])
-Shape after first reshape: torch.Size([27, 1, 6])
-Shape after FC layer and dropout: torch.Size([27, 1, 1])
-Shape before final padding: torch.Size([27])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5120632926644085
-Prediction: True
-
-Prediction completed
-The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8.tsv
-
-Starting BertTCR prediction script...
-
-Arguments:
-sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_7
-model_file: /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth
-tcr_num: 100
-max_length: 24
-kernel_size: [2, 3, 4]
-filter_num: [3, 2, 1]
-dropout: 0.4
-device: cpu
-output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_7/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_7.tsv
-
-Loading model...
-Initializing BertTCR with parameters:
-filter_num: [3, 2, 1]
-kernel_size: [2, 3, 4]
-ins_num: 100
-drop_out: 0.4
-Model loaded successfully
-
-Starting prediction...
-
-Processing sample: 2_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5341779823487978
-Prediction: True
-
-Processing sample: 1_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.607156351620545
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_5_embedding.pt
+Processing sample: 2_filtered.tsv_batch_5_embedding.pt
 Loaded sample shape: torch.Size([82, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
@@ -787,177 +322,10 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6516218227488917
-Prediction: True
-
-Processing sample: 2_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([55, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([55, 23, 768])
-Input matrix size: 971520
-
-Making prediction...
-Original input shape: torch.Size([55, 23, 768])
-Shape after padding: torch.Size([55, 24, 768])
-Shape after permute: torch.Size([55, 768, 24])
-Shapes after individual convolutions: [torch.Size([55, 3, 1]), torch.Size([55, 2, 1]), torch.Size([55, 1, 1])]
-Shape after concatenation: torch.Size([55, 6, 1])
-Shape after first reshape: torch.Size([55, 1, 6])
-Shape after FC layer and dropout: torch.Size([55, 1, 1])
-Shape before final padding: torch.Size([55])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5795710146237526
-Prediction: True
-
-Processing sample: 1_filtered.tsv_batch_3_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
-
-Making prediction...
-Original input shape: torch.Size([100, 22, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.6549848721000825
-Prediction: True
-
-Processing sample: 1_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
-
-Making prediction...
-Original input shape: torch.Size([100, 22, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.49861364421875953
+Probability: 0.397859893551282
 Prediction: False
 
-Processing sample: 1_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
-
-Making prediction...
-Original input shape: torch.Size([100, 22, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.6210374790724109
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
-
-Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.6681712239908681
-Prediction: True
-
-Processing sample: 2_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.43160331201773944
-Prediction: False
-
-Processing sample: 2_filtered.tsv_batch_4_embedding.pt
+Processing sample: 0_filtered.tsv_batch_3_embedding.pt
 Loaded sample shape: torch.Size([100, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
@@ -982,102 +350,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6193496736797603
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.6881264511021806
-Prediction: True
-
-Processing sample: 2_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
-
-Making prediction...
-Original input shape: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5570633007487097
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_3_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5575950944508877
-Prediction: True
+Probability: 0.40770715888117537
+Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
+Loaded sample shape: torch.Size([100, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
 
 Making prediction...
-Original input shape: torch.Size([100, 22, 768])
+Original input shape: torch.Size([100, 21, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -1093,7 +378,7 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5739518897639045
+Probability: 0.5067385080233502
 Prediction: True
 
 Processing sample: 1_filtered.tsv_batch_4_embedding.pt
@@ -1121,7 +406,7 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6503096550309359
+Probability: 0.6806555567223256
 Prediction: True
 
 Processing sample: 2_filtered.tsv_batch_3_embedding.pt
@@ -1148,46 +433,20 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.36514218485158645
-Prediction: False
-
-Processing sample: 1_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 25, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 25, 768])
-Input matrix size: 1920000
-
-Making prediction...
-Original input shape: torch.Size([100, 25, 768])
-Shape after permute: torch.Size([100, 768, 25])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5907597584753722
+Probability: 0.5611070839623999
 Prediction: True
 
-Processing sample: 2_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
+Processing sample: 1_filtered.tsv_batch_5_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
 
 Making prediction...
-Original input shape: torch.Size([100, 24, 768])
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
 Shape after concatenation: torch.Size([100, 6, 1])
@@ -1202,26 +461,26 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.632654034094269
-Prediction: True
+Probability: 0.3224611540415505
+Prediction: False
 
 Processing sample: 1_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([53, 21, 768])
+Loaded sample shape: torch.Size([85, 23, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([53, 21, 768])
-Input matrix size: 854784
+Input matrix shape: torch.Size([85, 23, 768])
+Input matrix size: 1501440
 
 Making prediction...
-Original input shape: torch.Size([53, 21, 768])
-Shape after padding: torch.Size([53, 24, 768])
-Shape after permute: torch.Size([53, 768, 24])
-Shapes after individual convolutions: [torch.Size([53, 3, 1]), torch.Size([53, 2, 1]), torch.Size([53, 1, 1])]
-Shape after concatenation: torch.Size([53, 6, 1])
-Shape after first reshape: torch.Size([53, 1, 6])
-Shape after FC layer and dropout: torch.Size([53, 1, 1])
-Shape before final padding: torch.Size([53])
+Original input shape: torch.Size([85, 23, 768])
+Shape after padding: torch.Size([85, 24, 768])
+Shape after permute: torch.Size([85, 768, 24])
+Shapes after individual convolutions: [torch.Size([85, 3, 1]), torch.Size([85, 2, 1]), torch.Size([85, 1, 1])]
+Shape after concatenation: torch.Size([85, 6, 1])
+Shape after first reshape: torch.Size([85, 1, 6])
+Shape after FC layer and dropout: torch.Size([85, 1, 1])
+Shape before final padding: torch.Size([85])
 Shape after final reshape: torch.Size([1, 100])
 Shape after model 0: torch.Size([1, 2])
 Shape after model 1: torch.Size([1, 2])
@@ -1230,16 +489,16 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5291180676257622
+Probability: 0.614279517833811
 Prediction: True
 
 Prediction completed
-The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_7/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_7.tsv
+The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_2/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_2.tsv
 
 Starting BertTCR prediction script...
 
 Arguments:
-sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_6
+sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2
 model_file: /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth
 tcr_num: 100
 max_length: 24
@@ -1247,7 +506,7 @@ kernel_size: [2, 3, 4]
 filter_num: [3, 2, 1]
 dropout: 0.4
 device: cpu
-output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_6/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_6.tsv
+output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2/20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2.tsv
 
 Loading model...
 Initializing BertTCR with parameters:
@@ -1284,10 +543,37 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5669980257190014
-Prediction: True
+Probability: 0.4192380660922145
+Prediction: False
 
 Processing sample: 1_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 24, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 24, 768])
+Input matrix size: 1843200
+
+Making prediction...
+Original input shape: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.6537686350978319
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_5_embedding.pt
 Loaded sample shape: torch.Size([100, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
@@ -1312,81 +598,25 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5556283226661518
-Prediction: True
-
-Processing sample: 0_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 25, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 25, 768])
-Input matrix size: 1920000
-
-Making prediction...
-Original input shape: torch.Size([100, 25, 768])
-Shape after permute: torch.Size([100, 768, 25])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.2807367022614074
-Prediction: False
-
-Processing sample: 1_filtered.tsv_batch_8_embedding.pt
-Loaded sample shape: torch.Size([22, 21, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([22, 21, 768])
-Input matrix size: 354816
-
-Making prediction...
-Original input shape: torch.Size([22, 21, 768])
-Shape after padding: torch.Size([22, 24, 768])
-Shape after permute: torch.Size([22, 768, 24])
-Shapes after individual convolutions: [torch.Size([22, 3, 1]), torch.Size([22, 2, 1]), torch.Size([22, 1, 1])]
-Shape after concatenation: torch.Size([22, 6, 1])
-Shape after first reshape: torch.Size([22, 1, 6])
-Shape after FC layer and dropout: torch.Size([22, 1, 1])
-Shape before final padding: torch.Size([22])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.4575060434905964
+Probability: 0.2875345751786548
 Prediction: False
 
 Processing sample: 2_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([40, 21, 768])
+Loaded sample shape: torch.Size([44, 26, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([40, 21, 768])
-Input matrix size: 645120
+Input matrix shape: torch.Size([44, 26, 768])
+Input matrix size: 878592
 
 Making prediction...
-Original input shape: torch.Size([40, 21, 768])
-Shape after padding: torch.Size([40, 24, 768])
-Shape after permute: torch.Size([40, 768, 24])
-Shapes after individual convolutions: [torch.Size([40, 3, 1]), torch.Size([40, 2, 1]), torch.Size([40, 1, 1])]
-Shape after concatenation: torch.Size([40, 6, 1])
-Shape after first reshape: torch.Size([40, 1, 6])
-Shape after FC layer and dropout: torch.Size([40, 1, 1])
-Shape before final padding: torch.Size([40])
+Original input shape: torch.Size([44, 26, 768])
+Shape after permute: torch.Size([44, 768, 26])
+Shapes after individual convolutions: [torch.Size([44, 3, 1]), torch.Size([44, 2, 1]), torch.Size([44, 1, 1])]
+Shape after concatenation: torch.Size([44, 6, 1])
+Shape after first reshape: torch.Size([44, 1, 6])
+Shape after FC layer and dropout: torch.Size([44, 1, 1])
+Shape before final padding: torch.Size([44])
 Shape after final reshape: torch.Size([1, 100])
 Shape after model 0: torch.Size([1, 2])
 Shape after model 1: torch.Size([1, 2])
@@ -1395,47 +625,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5809943391628007
-Prediction: True
-
-Processing sample: 1_filtered.tsv_batch_3_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
-
-Making prediction...
-Original input shape: torch.Size([100, 23, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.42082573898409337
+Probability: 0.304713321854282
 Prediction: False
 
-Processing sample: 1_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Processing sample: 1_filtered.tsv_batch_3_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
+Original input shape: torch.Size([100, 21, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -1451,20 +653,21 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6629271778568082
+Probability: 0.7068365229925008
 Prediction: True
 
-Processing sample: 1_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 26, 768])
+Processing sample: 1_filtered.tsv_batch_1_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 26, 768])
-Input matrix size: 1996800
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
 
 Making prediction...
-Original input shape: torch.Size([100, 26, 768])
-Shape after permute: torch.Size([100, 768, 26])
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
 Shape after concatenation: torch.Size([100, 6, 1])
 Shape after first reshape: torch.Size([100, 1, 6])
@@ -1478,10 +681,122 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.3775050908833437
+Probability: 0.644967825727999
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_9_embedding.pt
+Loaded sample shape: torch.Size([32, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([32, 21, 768])
+Input matrix size: 516096
+
+Making prediction...
+Original input shape: torch.Size([32, 21, 768])
+Shape after padding: torch.Size([32, 24, 768])
+Shape after permute: torch.Size([32, 768, 24])
+Shapes after individual convolutions: [torch.Size([32, 3, 1]), torch.Size([32, 2, 1]), torch.Size([32, 1, 1])]
+Shape after concatenation: torch.Size([32, 6, 1])
+Shape after first reshape: torch.Size([32, 1, 6])
+Shape after FC layer and dropout: torch.Size([32, 1, 1])
+Shape before final padding: torch.Size([32])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.4637822931777508
 Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
+
+Making prediction...
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.27615498379465997
+Prediction: False
+
+Processing sample: 2_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.3545141916323696
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_7_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.2716462065476344
+Prediction: False
+
+Processing sample: 2_filtered.tsv_batch_4_embedding.pt
 Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
@@ -1506,73 +821,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.39731318004321503
-Prediction: False
-
-Processing sample: 2_filtered.tsv_batch_2_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
-
-Making prediction...
-Original input shape: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.5979069648309151
-Prediction: True
-
-Processing sample: 2_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
-
-Making prediction...
-Original input shape: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.42360258401298995
+Probability: 0.35301798403381446
 Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_1_embedding.pt
-Loaded sample shape: torch.Size([100, 21, 768])
+Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 21, 768])
-Input matrix size: 1612800
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
 
 Making prediction...
-Original input shape: torch.Size([100, 21, 768])
+Original input shape: torch.Size([100, 22, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -1588,47 +849,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.42698744808251166
+Probability: 0.4405340355224923
 Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([18, 22, 768])
+Loaded sample shape: torch.Size([100, 23, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([18, 22, 768])
-Input matrix size: 304128
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
 
 Making prediction...
-Original input shape: torch.Size([18, 22, 768])
-Shape after padding: torch.Size([18, 24, 768])
-Shape after permute: torch.Size([18, 768, 24])
-Shapes after individual convolutions: [torch.Size([18, 3, 1]), torch.Size([18, 2, 1]), torch.Size([18, 1, 1])]
-Shape after concatenation: torch.Size([18, 6, 1])
-Shape after first reshape: torch.Size([18, 1, 6])
-Shape after FC layer and dropout: torch.Size([18, 1, 1])
-Shape before final padding: torch.Size([18])
-Shape after final reshape: torch.Size([1, 100])
-Shape after model 0: torch.Size([1, 2])
-Shape after model 1: torch.Size([1, 2])
-Shape after model 2: torch.Size([1, 2])
-Shape after model 3: torch.Size([1, 2])
-Shape after model 4: torch.Size([1, 2])
-Final output shape: torch.Size([1, 2])
-Prediction shape: torch.Size([1, 2])
-Probability: 0.46880030434229725
-Prediction: False
-
-Processing sample: 2_filtered.tsv_batch_5_embedding.pt
-Loaded sample shape: torch.Size([100, 21, 768])
-Sample dtype: torch.float32
-Sample device: cpu
-Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 21, 768])
-Input matrix size: 1612800
-
-Making prediction...
-Original input shape: torch.Size([100, 21, 768])
+Original input shape: torch.Size([100, 23, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -1644,8 +877,35 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5772329694084865
-Prediction: True
+Probability: 0.2762738117491158
+Prediction: False
+
+Processing sample: 2_filtered.tsv_batch_5_embedding.pt
+Loaded sample shape: torch.Size([100, 24, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 24, 768])
+Input matrix size: 1843200
+
+Making prediction...
+Original input shape: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.30059523388715603
+Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_3_embedding.pt
 Loaded sample shape: torch.Size([100, 22, 768])
@@ -1672,7 +932,7 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.27724622258719506
+Probability: 0.47638749446874207
 Prediction: False
 
 Processing sample: 0_filtered.tsv_batch_4_embedding.pt
@@ -1700,19 +960,19 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.2949524026225663
+Probability: 0.3986209924692692
 Prediction: False
 
 Processing sample: 1_filtered.tsv_batch_4_embedding.pt
-Loaded sample shape: torch.Size([100, 23, 768])
+Loaded sample shape: torch.Size([100, 22, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 23, 768])
-Input matrix size: 1766400
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
 
 Making prediction...
-Original input shape: torch.Size([100, 23, 768])
+Original input shape: torch.Size([100, 22, 768])
 Shape after padding: torch.Size([100, 24, 768])
 Shape after permute: torch.Size([100, 768, 24])
 Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
@@ -1728,7 +988,7 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.5324236193062463
+Probability: 0.7031828629937626
 Prediction: True
 
 Processing sample: 2_filtered.tsv_batch_3_embedding.pt
@@ -1756,8 +1016,703 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6313360955951073
+Probability: 0.3420640072195859
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_8_embedding.pt
+Loaded sample shape: torch.Size([100, 25, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 25, 768])
+Input matrix size: 1920000
+
+Making prediction...
+Original input shape: torch.Size([100, 25, 768])
+Shape after permute: torch.Size([100, 768, 25])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.5724985171311442
 Prediction: True
+
+Processing sample: 1_filtered.tsv_batch_5_embedding.pt
+Loaded sample shape: torch.Size([64, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([64, 21, 768])
+Input matrix size: 1032192
+
+Making prediction...
+Original input shape: torch.Size([64, 21, 768])
+Shape after padding: torch.Size([64, 24, 768])
+Shape after permute: torch.Size([64, 768, 24])
+Shapes after individual convolutions: [torch.Size([64, 3, 1]), torch.Size([64, 2, 1]), torch.Size([64, 1, 1])]
+Shape after concatenation: torch.Size([64, 6, 1])
+Shape after first reshape: torch.Size([64, 1, 6])
+Shape after FC layer and dropout: torch.Size([64, 1, 1])
+Shape before final padding: torch.Size([64])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.5824379887525097
+Prediction: True
+
+Processing sample: 2_filtered.tsv_batch_6_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.3479029066574214
+Prediction: False
+
+Prediction completed
+The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2/20241106_WGS_20241106_sc_PICA0033-PICA0069_Pool_2.tsv
+
+Starting BertTCR prediction script...
+
+Arguments:
+sample_dir: /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_1
+model_file: /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth
+tcr_num: 100
+max_length: 24
+kernel_size: [2, 3, 4]
+filter_num: [3, 2, 1]
+dropout: 0.4
+device: cpu
+output: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_1/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_1.tsv
+
+Loading model...
+Initializing BertTCR with parameters:
+filter_num: [3, 2, 1]
+kernel_size: [2, 3, 4]
+ins_num: 100
+drop_out: 0.4
+Model loaded successfully
+
+Starting prediction...
+
+Processing sample: 2_filtered.tsv_batch_1_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.2869568517389702
+Prediction: False
+
+Processing sample: 1_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 22, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
+
+Making prediction...
+Original input shape: torch.Size([100, 22, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.7017658733794989
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_11_embedding.pt
+Loaded sample shape: torch.Size([6, 20, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([6, 20, 768])
+Input matrix size: 92160
+
+Making prediction...
+Original input shape: torch.Size([6, 20, 768])
+Shape after padding: torch.Size([6, 24, 768])
+Shape after permute: torch.Size([6, 768, 24])
+Shapes after individual convolutions: [torch.Size([6, 3, 1]), torch.Size([6, 2, 1]), torch.Size([6, 1, 1])]
+Shape after concatenation: torch.Size([6, 6, 1])
+Shape after first reshape: torch.Size([6, 1, 6])
+Shape after FC layer and dropout: torch.Size([6, 1, 1])
+Shape before final padding: torch.Size([6])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.49641020058765456
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_5_embedding.pt
+Loaded sample shape: torch.Size([100, 22, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
+
+Making prediction...
+Original input shape: torch.Size([100, 22, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.4245349556739817
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_10_embedding.pt
+Loaded sample shape: torch.Size([100, 24, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 24, 768])
+Input matrix size: 1843200
+
+Making prediction...
+Original input shape: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.2959592005573356
+Prediction: False
+
+Processing sample: 1_filtered.tsv_batch_3_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
+
+Making prediction...
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.6808500448243655
+Prediction: True
+
+Processing sample: 1_filtered.tsv_batch_1_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.7109763830400603
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_9_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.3711454905553156
+Prediction: False
+
+Processing sample: 1_filtered.tsv_batch_6_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.7268735121309814
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
+
+Making prediction...
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.43400666278521455
+Prediction: False
+
+Processing sample: 2_filtered.tsv_batch_2_embedding.pt
+Loaded sample shape: torch.Size([100, 20, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 20, 768])
+Input matrix size: 1536000
+
+Making prediction...
+Original input shape: torch.Size([100, 20, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.5049680550031641
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_7_embedding.pt
+Loaded sample shape: torch.Size([100, 20, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 20, 768])
+Input matrix size: 1536000
+
+Making prediction...
+Original input shape: torch.Size([100, 20, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.6938284245901843
+Prediction: True
+
+Processing sample: 2_filtered.tsv_batch_4_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.26982889739987825
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_1_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
+
+Making prediction...
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.5769845688355295
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_6_embedding.pt
+Loaded sample shape: torch.Size([100, 24, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 24, 768])
+Input matrix size: 1843200
+
+Making prediction...
+Original input shape: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.35662943094036736
+Prediction: False
+
+Processing sample: 2_filtered.tsv_batch_5_embedding.pt
+Loaded sample shape: torch.Size([100, 22, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 22, 768])
+Input matrix size: 1689600
+
+Making prediction...
+Original input shape: torch.Size([100, 22, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.563516882688234
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_3_embedding.pt
+Loaded sample shape: torch.Size([100, 20, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 20, 768])
+Input matrix size: 1536000
+
+Making prediction...
+Original input shape: torch.Size([100, 20, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.6270501798228776
+Prediction: True
+
+Processing sample: 0_filtered.tsv_batch_4_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.38596995498113984
+Prediction: False
+
+Processing sample: 1_filtered.tsv_batch_4_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.5837621085394251
+Prediction: True
+
+Processing sample: 2_filtered.tsv_batch_3_embedding.pt
+Loaded sample shape: torch.Size([100, 23, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 23, 768])
+Input matrix size: 1766400
+
+Making prediction...
+Original input shape: torch.Size([100, 23, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.2988470202246747
+Prediction: False
+
+Processing sample: 0_filtered.tsv_batch_8_embedding.pt
+Loaded sample shape: torch.Size([100, 21, 768])
+Sample dtype: torch.float32
+Sample device: cpu
+Sample moved to device: cpu
+Input matrix shape: torch.Size([100, 21, 768])
+Input matrix size: 1612800
+
+Making prediction...
+Original input shape: torch.Size([100, 21, 768])
+Shape after padding: torch.Size([100, 24, 768])
+Shape after permute: torch.Size([100, 768, 24])
+Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
+Shape after concatenation: torch.Size([100, 6, 1])
+Shape after first reshape: torch.Size([100, 1, 6])
+Shape after FC layer and dropout: torch.Size([100, 1, 1])
+Shape before final padding: torch.Size([100])
+Shape after final reshape: torch.Size([1, 100])
+Shape after model 0: torch.Size([1, 2])
+Shape after model 1: torch.Size([1, 2])
+Shape after model 2: torch.Size([1, 2])
+Shape after model 3: torch.Size([1, 2])
+Shape after model 4: torch.Size([1, 2])
+Final output shape: torch.Size([1, 2])
+Prediction shape: torch.Size([1, 2])
+Probability: 0.30579154803727626
+Prediction: False
 
 Processing sample: 1_filtered.tsv_batch_5_embedding.pt
 Loaded sample shape: torch.Size([100, 22, 768])
@@ -1784,26 +1739,26 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6522651294923152
+Probability: 0.6714483319738475
 Prediction: True
 
 Processing sample: 2_filtered.tsv_batch_6_embedding.pt
-Loaded sample shape: torch.Size([100, 22, 768])
+Loaded sample shape: torch.Size([54, 20, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 22, 768])
-Input matrix size: 1689600
+Input matrix shape: torch.Size([54, 20, 768])
+Input matrix size: 829440
 
 Making prediction...
-Original input shape: torch.Size([100, 22, 768])
-Shape after padding: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
+Original input shape: torch.Size([54, 20, 768])
+Shape after padding: torch.Size([54, 24, 768])
+Shape after permute: torch.Size([54, 768, 24])
+Shapes after individual convolutions: [torch.Size([54, 3, 1]), torch.Size([54, 2, 1]), torch.Size([54, 1, 1])]
+Shape after concatenation: torch.Size([54, 6, 1])
+Shape after first reshape: torch.Size([54, 1, 6])
+Shape after FC layer and dropout: torch.Size([54, 1, 1])
+Shape before final padding: torch.Size([54])
 Shape after final reshape: torch.Size([1, 100])
 Shape after model 0: torch.Size([1, 2])
 Shape after model 1: torch.Size([1, 2])
@@ -1812,25 +1767,26 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.6787979668600569
+Probability: 0.5947613473703224
 Prediction: True
 
 Processing sample: 1_filtered.tsv_batch_7_embedding.pt
-Loaded sample shape: torch.Size([100, 24, 768])
+Loaded sample shape: torch.Size([7, 19, 768])
 Sample dtype: torch.float32
 Sample device: cpu
 Sample moved to device: cpu
-Input matrix shape: torch.Size([100, 24, 768])
-Input matrix size: 1843200
+Input matrix shape: torch.Size([7, 19, 768])
+Input matrix size: 102144
 
 Making prediction...
-Original input shape: torch.Size([100, 24, 768])
-Shape after permute: torch.Size([100, 768, 24])
-Shapes after individual convolutions: [torch.Size([100, 3, 1]), torch.Size([100, 2, 1]), torch.Size([100, 1, 1])]
-Shape after concatenation: torch.Size([100, 6, 1])
-Shape after first reshape: torch.Size([100, 1, 6])
-Shape after FC layer and dropout: torch.Size([100, 1, 1])
-Shape before final padding: torch.Size([100])
+Original input shape: torch.Size([7, 19, 768])
+Shape after padding: torch.Size([7, 24, 768])
+Shape after permute: torch.Size([7, 768, 24])
+Shapes after individual convolutions: [torch.Size([7, 3, 1]), torch.Size([7, 2, 1]), torch.Size([7, 1, 1])]
+Shape after concatenation: torch.Size([7, 6, 1])
+Shape after first reshape: torch.Size([7, 1, 6])
+Shape after FC layer and dropout: torch.Size([7, 1, 1])
+Shape before final padding: torch.Size([7])
 Shape after final reshape: torch.Size([1, 100])
 Shape after model 0: torch.Size([1, 2])
 Shape after model 1: torch.Size([1, 2])
@@ -1839,8 +1795,8 @@ Shape after model 3: torch.Size([1, 2])
 Shape after model 4: torch.Size([1, 2])
 Final output shape: torch.Size([1, 2])
 Prediction shape: torch.Size([1, 2])
-Probability: 0.3840183894378463
-Prediction: False
+Probability: 0.5673401787729898
+Prediction: True
 
 Prediction completed
-The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_6/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_6.tsv
+The prediction results have been saved to: /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_1/20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_1.tsv
