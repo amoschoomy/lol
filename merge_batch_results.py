@@ -40,7 +40,7 @@ def process_tsv_batches(file_path):
 
 def main():
     # Base directory to start searching for .tsv files
-    base_dir = Path('/scratch/project/tcr_ml/BertTCR/Results/PICA')
+    base_dir = Path('/scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH')
     
     # Recursively find all .tsv files
     tsv_files = list(base_dir.rglob('*.tsv'))

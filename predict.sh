@@ -13,14 +13,14 @@
 
 # === Define dataset ID ===
 DATASET_ID="20250114_WGS_20241218_sc_PICA0071-PICA0097_Pool_8"
-mkdir -p /scratch/project/tcr_ml/BertTCR/Results/PICA/${DATASET_ID}
+mkdir -p /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/${DATASET_ID}
 # === Set up environment ===
 eval "$('/scratch/user/uqachoo1/miniforge3/bin/conda' 'shell.bash' 'hook')"
 conda activate 3.7
 
 # === Run prediction ===
 python ./Codes/BertTCR_prediction.py \
-  --sample_dir /scratch/project/tcr_ml/BertTCR/PICA_embedding/${DATASET_ID} \
+  --sample_dir /scratch/project/tcr_ml/BertTCR/PICA_GLIPH_embedding/${DATASET_ID} \
   --model_file /scratch/project/tcr_ml/BertTCR/TrainedModels/Pretrained_multiple_cancer_detection.pth \
   --device cpu \
-  --output /scratch/project/tcr_ml/BertTCR/Results/PICA/${DATASET_ID}/${DATASET_ID}.tsv
+  --output /scratch/project/tcr_ml/BertTCR/Results/PICA_GLIPH/${DATASET_ID}/${DATASET_ID}.tsv

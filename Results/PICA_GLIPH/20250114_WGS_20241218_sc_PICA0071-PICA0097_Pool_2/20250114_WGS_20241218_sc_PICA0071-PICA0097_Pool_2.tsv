@@ -1,0 +1,11 @@
+Sample	Probability	Prediction
+1_filtered.tsv_batch_2_embedding.pt	0.6727184872152899	True
+0_filtered.tsv_batch_5_embedding.pt	0.43555713596788126	False
+1_filtered.tsv_batch_3_embedding.pt	0.6593181670494417	True
+1_filtered.tsv_batch_1_embedding.pt	0.6921726779176717	True
+0_filtered.tsv_batch_2_embedding.pt	0.3209465527007059	False
+0_filtered.tsv_batch_1_embedding.pt	0.36784416653307944	False
+0_filtered.tsv_batch_3_embedding.pt	0.40770715888117537	False
+0_filtered.tsv_batch_4_embedding.pt	0.5067385080233502	True
+1_filtered.tsv_batch_4_embedding.pt	0.6806555567223256	True
+1_filtered.tsv_batch_5_embedding.pt	0.3224611540415505	False
