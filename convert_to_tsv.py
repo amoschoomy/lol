@@ -2,8 +2,8 @@ import pandas as pd
 import os
 
 # Define input and output directories
-INPUT_DIR = "/scratch/project/tcr_ml/iCanTCR/PICA"
-OUTPUT_DIR = "/scratch/project/tcr_ml/BertTCR/PICA"
+INPUT_DIR = "/scratch/project/tcr_ml/iCanTCR/gnn_benchmarking_data_clonal_freq/theragen"
+OUTPUT_DIR = "/scratch/project/tcr_ml/BertTCR/theragen"
 
 def convert_csv_to_tsv(input_dir, output_dir):
     for root, _, files in os.walk(input_dir):
